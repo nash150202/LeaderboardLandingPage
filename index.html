@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mighty Utan - Leaderboards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffce4b 0%, #ff9f1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .logo img {
+            width: 160px;
+            margin-bottom: 15px;
+        }
+
+        .logo h1 {
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+            margin-bottom: 5px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            font-size: 1.3rem;
+            color: #fff9e6;
+            font-weight: 400;
+        }
+
+        .leaderboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        .leaderboard-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leaderboard-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .icon img {
+            width: 90px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .leaderboard-card:hover .icon img {
+            transform: rotate(6deg) scale(1.1);
+        }
+
+        .leaderboard-card h2 {
+            font-size: 2.2rem;
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .leaderboard-card p {
+            color: #636e72;
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #ffb347 0%, #ff7e00 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 139, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 139, 0, 0.6);
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Background floating shapes */
+        .decorative-shapes {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+            background: #fff;
+        }
+
+        .shape:nth-child(1) { top: 10%; left: 10%; width: 80px; height: 80px; border-radius: 50%; }
+        .shape:nth-child(2) { top: 70%; right: 15%; width: 60px; height: 60px; border-radius: 10px; }
+        .shape:nth-child(3) { bottom: 20%; left: 20%; width: 100px; height: 100px; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 { font-size: 2.2rem; }
+            .logo p { font-size: 1rem; }
+            .leaderboard-card { padding: 40px 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="decorative-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="container">
+        <!-- Mighty Utan Logo -->
+        <div class="logo">
+            <img src="https://s3.ap-southeast-1.amazonaws.com/cdn1.sgliteasset.com/mightyut/images/webstore/favicon/MIGHTY_UTAN_LOGO_2024_03_16_Square_1717469927.png" alt="Mighty Utan Logo">
+            <h1>MIGHTY UTAN</h1>
+            <p>Unleash the Play, Master the Game</p>
+        </div>
+
+        <div class="leaderboard-grid">
+            
+            <!-- LEGO Card -->
+            <div class="leaderboard-card lego-card">
+                <div class="icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/1200px-LEGO_logo.svg.png" alt="LEGO Logo">
+                </div>
+                <h2>LEGO</h2>
+                <p>Build your way to the top! Check out the rankings and see who's the ultimate master builder.</p>
+                <a href="https://nash150202.github.io/leaderboardLEGO/" class="btn" target="_blank">
+                    <span>View Leaderboard →</span>
+                </a>
+            </div>
+
+            <!-- Spin Master Card -->
+            <div class="leaderboard-card spinmaster-card">
+                <div class="icon">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Spin_Master_logo.png" alt="Spin Master Logo">
+                </div>
+                <h2>Spin Master</h2>
+                <p>Spin into action! Discover who's dominating the competition in epic gameplay.</p>
+                <a href="https://nash150202.github.io/leaderboardSpinMaster/" class="btn" target="_blank">
+                    <span>View Leaderboard →</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+
